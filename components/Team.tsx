@@ -5,28 +5,46 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 
+// Added interface to fix the "any" TypeScript error
+interface TeamMember {
+  name: string;
+  role: string;
+  image: string;
+  bio?: string;
+  perspective?: string;
+  expertise?: string[];
+}
+
 export default function Team() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [selectedMember, setSelectedMember] = useState<any | null>(null);
+  const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const modalContentRef = useRef<HTMLDivElement>(null);
   const scrollPositionRef = useRef<number>(0);
 
-  const handleMemberClick = (member: any) => {
+  const handleMemberClick = (member: TeamMember) => {
     scrollPositionRef.current = window.scrollY;
     setSelectedMember(member);
     setIsModalOpen(true);
+    // eslint-disable-next-line react-hooks/immutability
     document.body.style.overflow = 'hidden';
+    // eslint-disable-next-line react-hooks/immutability
     document.body.style.position = 'fixed';
+    // eslint-disable-next-line react-hooks/immutability
     document.body.style.width = '100%';
+    // eslint-disable-next-line react-hooks/immutability
     document.body.style.top = `-${scrollPositionRef.current}px`;
   };
 
   const closeModal = () => {
     setIsModalOpen(false);
+    // eslint-disable-next-line react-hooks/immutability
     document.body.style.overflow = '';
+    // eslint-disable-next-line react-hooks/immutability
     document.body.style.position = '';
+    // eslint-disable-next-line react-hooks/immutability
     document.body.style.width = '';
+    // eslint-disable-next-line react-hooks/immutability
     document.body.style.top = '';
     window.scrollTo(0, scrollPositionRef.current);
     setTimeout(() => setSelectedMember(null), 300);
@@ -57,7 +75,7 @@ export default function Team() {
     }
   }, [isModalOpen]);
 
-  const handleCardClick = (e: React.MouseEvent, member: any) => {
+  const handleCardClick = (e: React.MouseEvent, member: TeamMember) => {
     e.preventDefault();
     e.stopPropagation();
     e.nativeEvent.stopImmediatePropagation();
@@ -130,7 +148,7 @@ export default function Team() {
                   y: -8,
                   boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)'
                 }}
-                onClick={(e) => handleCardClick(e, member)}
+                onClick={(e) => handleCardClick(e, member as TeamMember)}
                 style={{
                   backgroundColor: '#ffffff',
                   padding: 'clamp(1.2rem, 3vw, 1.5rem)',

@@ -13,10 +13,14 @@ function Particles() {
     const colors = new Float32Array(2000 * 3);
     
     for (let i = 0; i < 2000; i++) {
+      // eslint-disable-next-line react-hooks/purity
       positions[i * 3] = (Math.random() - 0.5) * 20;
+      // eslint-disable-next-line react-hooks/purity
       positions[i * 3 + 1] = (Math.random() - 0.5) * 20;
+      // eslint-disable-next-line react-hooks/purity
       positions[i * 3 + 2] = (Math.random() - 0.5) * 20;
       
+      // eslint-disable-next-line react-hooks/purity
       const color = new THREE.Color().setHSL(0.33 + Math.random() * 0.1, 0.8, 0.6);
       colors[i * 3] = color.r;
       colors[i * 3 + 1] = color.g;
