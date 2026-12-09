@@ -3,29 +3,22 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   
-  // Bypass strict linting and type-checking during Vercel builds
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
+  // Tell Turbopack to ignore the webpack config
+  turbopack: {},
+
   typescript: {
     ignoreBuildErrors: true,
   },
   
-  // Optimize images
   images: {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 60,
   },
   
-  // Compress bundles
   compress: true,
-  
-  // Remove powered by header
   poweredByHeader: false,
   
-  // Webpack optimizations
   webpack: (config, { isServer }) => {
-    // Optimize bundle splitting
     config.optimization = {
       ...config.optimization,
       splitChunks: {
@@ -50,7 +43,6 @@ const nextConfig: NextConfig = {
     return config;
   },
   
-  // Experimental features
   experimental: {
     optimizePackageImports: ['framer-motion', 'gsap'],
   },
