@@ -3,7 +3,7 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   
-  // Tell Turbopack to ignore the webpack config
+  // This solves the Turbopack webpack error
   turbopack: {},
 
   typescript: {
