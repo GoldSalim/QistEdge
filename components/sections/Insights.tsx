@@ -48,10 +48,14 @@ export default function Insights() {
           }}
         ></motion.div>
         
-        <div style={{
-          display: 'grid',
-          gap: '2rem'
-        }} className="md:grid-cols-3">
+        {/* Changed to use the blog-grid class for strict responsiveness */}
+        <div 
+          className="blog-grid"
+          style={{
+            display: 'grid',
+            gap: '2rem'
+          }}
+        >
           {blogPosts.map((post, idx) => (
             <motion.div 
               key={post.id}
@@ -67,10 +71,12 @@ export default function Insights() {
                 overflow: 'hidden',
                 cursor: 'pointer',
                 transition: 'all 0.3s ease',
-                backgroundColor: '#ffffff'
+                backgroundColor: '#ffffff',
+                display: 'flex',
+                flexDirection: 'column'
               }}
             >
-              <div style={{ padding: '1.5rem' }}>
+              <div style={{ padding: '1.5rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
                 <span style={{
                   fontSize: '0.75rem',
                   fontWeight: 600,
@@ -79,7 +85,8 @@ export default function Insights() {
                   backgroundColor: '#ecfdf5',
                   padding: '0.25rem 0.75rem',
                   borderRadius: '9999px',
-                  display: 'inline-block'
+                  display: 'inline-block',
+                  width: 'fit-content'
                 }}>
                   {post.category}
                 </span>
@@ -93,13 +100,16 @@ export default function Insights() {
                 <p style={{
                   color: '#4b5563',
                   fontSize: '0.875rem',
-                  marginBottom: '1rem'
+                  marginBottom: '1rem',
+                  flex: 1
                 }}>{post.excerpt}</p>
                 <div style={{
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  marginTop: '0.5rem'
+                  marginTop: '0.5rem',
+                  borderTop: '1px solid #f3f4f6',
+                  paddingTop: '1rem'
                 }}>
                   <div style={{
                     fontSize: '0.875rem',
@@ -120,6 +130,28 @@ export default function Insights() {
           ))}
         </div>
       </div>
+
+      {/* Added CSS to force 1 column on mobile */}
+      <style>{`
+        /* Mobile First - 1 column */
+        .blog-grid {
+          grid-template-columns: 1fr;
+        }
+        
+        /* Small Tablets - 2 columns */
+        @media (min-width: 640px) {
+          .blog-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+        
+        /* Desktop - 3 columns */
+        @media (min-width: 1024px) {
+          .blog-grid {
+            grid-template-columns: repeat(3, 1fr);
+          }
+        }
+      `}</style>
     </section>
   );
 }
