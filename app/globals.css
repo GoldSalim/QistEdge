@@ -262,3 +262,15 @@ body {
     display: block !important;
   }
 }
+
+/* Prevent horizontal scroll */
+html, body {
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+  width: 100%;
+}
+
+/* Force box-sizing everywhere */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
