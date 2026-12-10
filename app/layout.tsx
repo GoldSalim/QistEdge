@@ -40,7 +40,10 @@ export default function RootLayout({
         
         <LenisProvider>
           <Navbar />
-          <main>{children}</main>
+          {/* ADDED paddingTop SO CONTENT DOESN'T HIDE BEHIND FIXED NAVBAR */}
+          <main style={{ paddingTop: '64px', minHeight: '100vh' }}>
+            {children}
+          </main>
           <Footer />
         </LenisProvider>
       </body>

@@ -4,7 +4,7 @@ import { useUIStore } from '@/store/uiStore';
 import { companyData } from '@/lib/data';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { usePathname, useRouter } from 'next/navigation'; // Add these imports
+import { usePathname, useRouter } from 'next/navigation';
 
 const navLinks = [
   { href: '#home', label: 'Home', id: 'home' },
@@ -30,7 +30,7 @@ export default function Navbar() {
       const scrollY = window.scrollY;
       setIsScrolled(scrollY > 50);
 
-      // Only check for sections if we are on the home page
+      // Only track active sections on the home page
       if (pathname === '/') {
         const sections = navLinks.map(link => ({
           id: link.id,
@@ -49,8 +49,7 @@ export default function Navbar() {
         }
         setActiveSection(currentSection);
       } else {
-        // If we are on another page, no section is "active" in the navbar
-        setActiveSection('');
+        setActiveSection(''); // No active section on other pages
       }
     };
 
@@ -67,12 +66,13 @@ export default function Navbar() {
       toggleMobileMenu();
     }
     
-    // If we are on a different page (e.g., /blog), redirect to home first
+    // If we are NOT on the home page, route back to the home page first
     if (pathname !== '/') {
       router.push(`/#${targetId}`);
       return;
     }
 
+    // If we ARE on the home page, smooth scroll
     setTimeout(() => {
       if (targetId === 'home') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -83,11 +83,7 @@ export default function Navbar() {
       if (targetElement) {
         const navHeight = 64;
         const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navHeight;
-        
-        window.scrollTo({
-          top: targetPosition,
-          behavior: 'smooth'
-        });
+        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
       }
     }, 150);
   };
@@ -102,9 +98,10 @@ export default function Navbar() {
         backdropFilter: isScrolled ? 'blur(10px)' : 'none',
         WebkitBackdropFilter: isScrolled ? 'blur(10px)' : 'none',
         boxShadow: isScrolled ? '0 4px 20px rgba(0,0,0,0.08)' : '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
-        position: 'sticky',
+        position: 'fixed', // ← CHANGED TO FIXED
         top: 0,
-        zIndex: 50,
+        width: '100%',     // ← ADDED WIDTH
+        zIndex: 9999,      // ← INCREASED Z-INDEX
         height: '64px',
         transition: 'all 0.3s ease'
       }}
