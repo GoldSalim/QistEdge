@@ -4,13 +4,14 @@ import { useUIStore } from '@/store/uiStore';
 import { companyData } from '@/lib/data';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { usePathname, useRouter } from 'next/navigation'; // Add these imports
 
 const navLinks = [
   { href: '#home', label: 'Home', id: 'home' },
   { href: '#about', label: 'About', id: 'about' },
   { href: '#services', label: 'Services', id: 'services' },
   { href: '#industries', label: 'Industries', id: 'industries' },
-  { href: '#halal-investment', label: 'Halal Investment', id: 'halal-investment' }, // ← NEW
+  { href: '#halal-investment', label: 'Halal Investment', id: 'halal-investment' },
   { href: '#team', label: 'Team', id: 'team' },
   { href: '#blog', label: 'Blog', id: 'blog' },
   { href: '#contact', label: 'Contact', id: 'contact' },
@@ -21,37 +22,43 @@ export default function Navbar() {
   const [hoveredLink, setHoveredLink] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState<string>('home');
   const [isScrolled, setIsScrolled] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY;
-      
       setIsScrolled(scrollY > 50);
 
-      const sections = navLinks.map(link => ({
-        id: link.id,
-        element: document.getElementById(link.id)
-      }));
+      // Only check for sections if we are on the home page
+      if (pathname === '/') {
+        const sections = navLinks.map(link => ({
+          id: link.id,
+          element: document.getElementById(link.id)
+        }));
 
-      let currentSection = 'home';
-      
-      for (const section of sections) {
-        if (section.element) {
-          const rect = section.element.getBoundingClientRect();
-          if (rect.top <= 150) {
-            currentSection = section.id;
+        let currentSection = 'home';
+        
+        for (const section of sections) {
+          if (section.element) {
+            const rect = section.element.getBoundingClientRect();
+            if (rect.top <= 150) {
+              currentSection = section.id;
+            }
           }
         }
+        setActiveSection(currentSection);
+      } else {
+        // If we are on another page, no section is "active" in the navbar
+        setActiveSection('');
       }
-
-      setActiveSection(currentSection);
     };
 
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [pathname]);
 
   const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
@@ -60,12 +67,15 @@ export default function Navbar() {
       toggleMobileMenu();
     }
     
+    // If we are on a different page (e.g., /blog), redirect to home first
+    if (pathname !== '/') {
+      router.push(`/#${targetId}`);
+      return;
+    }
+
     setTimeout(() => {
       if (targetId === 'home') {
-        window.scrollTo({
-          top: 0,
-          behavior: 'smooth'
-        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
       
@@ -306,7 +316,7 @@ function getIcon(id: string): string {
     'about': 'info-circle',
     'services': 'cogs',
     'industries': 'building',
-    'halal-investment': 'hand-holding-usd', // ← NEW Icon for the new link
+    'halal-investment': 'hand-holding-usd',
     'team': 'users',
     'blog': 'newspaper',
     'contact': 'envelope'
